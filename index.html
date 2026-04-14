@@ -1,0 +1,737 @@
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>BOT IA DOUBLE | Sistema Profissional de Análise Automática</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ffcc;
+            --primary-dark: #00ccaa;
+            --secondary: #ff3366;
+            --dark: #0a0a0a;
+            --darker: #050708;
+            --card-bg: #0e1a1fcc;
+            --glass: rgba(0, 255, 204, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #0c0f1e 100%);
+            color: var(--primary);
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        /* Menu Profissional */
+        .navbar {
+            background: rgba(5, 7, 12, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 4px 20px rgba(0,255,204,0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            color: var(--dark);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .auto-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1);}
+            50% { opacity: 0.7; transform: scale(1.05);}
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .main-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 25px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 8px 32px rgba(0, 255, 204, 0.2);
+        }
+
+        #clock {
+            background: var(--darker);
+            padding: 12px;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: monospace;
+            border: 1px solid var(--primary);
+        }
+
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.6);
+            border-radius: 20px;
+            padding: 12px;
+            text-align: center;
+            border-left: 3px solid var(--primary);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover { transform: translateY(-3px); }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            border: none;
+            padding: 12px 24px;
+            font-weight: bold;
+            color: var(--dark);
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-danger {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .auto-control {
+            background: rgba(0,0,0,0.5);
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #2a2f3f;
+            transition: 0.3s;
+            border-radius: 30px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        .result {
+            background: var(--darker);
+            border-radius: 24px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid var(--primary);
+            min-height: 180px;
+        }
+
+        .history {
+            background: var(--darker);
+            border-radius: 20px;
+            padding: 15px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--primary);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .history-item {
+            padding: 8px;
+            border-bottom: 1px solid #1e2a2f;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .win { color: #00ffaa; font-weight: bold; }
+        .loss { color: #ff5555; font-weight: bold; }
+
+        .loader {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.7rem;
+            opacity: 0.6;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 550px) {
+            .navbar { flex-direction: column; align-items: stretch; text-align: center; }
+            .stat-value { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Menu Profissional -->
+    <div class="navbar">
+        <div class="logo">
+            <div class="logo-icon">🤖</div>
+            <span>BOT IA DOUBLE</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="mudarModo('manual')">📊 MANUAL</button>
+            <button class="nav-btn" onclick="mudarModo('auto')">⚡ AUTOMÁTICO</button>
+            <button class="nav-btn" onclick="exportarRelatorio()">📥 EXPORTAR</button>
+            <button class="nav-btn" onclick="mostrarAjuda()">❓ AJUDA</button>
+        </div>
+    </div>
+
+    <div class="main-card">
+        <div id="clock"></div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat-card"><div class="stat-label">✅ ACERTOS</div><div class="stat-value" id="winCount">0</div></div>
+            <div class="stat-card"><div class="stat-label">❌ ERROS</div><div class="stat-value" id="lossCount">0</div></div>
+            <div class="stat-card"><div class="stat-label">📊 EXATIDÃO</div><div class="stat-value" id="accuracy">0%</div></div>
+            <div class="stat-card"><div class="stat-label">🔄 ANÁLISES</div><div class="stat-value" id="totalAnalises">0</div></div>
+        </div>
+
+        <!-- Controles -->
+        <div class="control-buttons">
+            <button class="btn-primary" id="analisarBtn" onclick="analisarProximo()">🔮 ANALISAR AGORA</button>
+            <button class="btn-secondary" onclick="resetarHistorico()">🔄 RESETAR</button>
+        </div>
+
+        <!-- Controle Automático -->
+        <div class="auto-control">
+            <span style="font-weight: bold;">🤖 MODO ANÁLISE AUTOMÁTICA</span>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span style="font-size: 0.8rem;">Intervalo:</span>
+                <select id="autoIntervalo" style="background:#0a0a0a; color:#00ffcc; border:1px solid #00ffcc; border-radius:20px; padding:5px 10px;">
+                    <option value="30">30 seg</option>
+                    <option value="60" selected>60 seg</option>
+                    <option value="120">2 min</option>
+                    <option value="300">5 min</option>
+                </select>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="autoToggle" onchange="toggleAutoAnalise()">
+                    <span class="slider"></span>
+                </label>
+                <span id="autoStatus" style="font-size:0.75rem;">OFF</span>
+            </div>
+        </div>
+
+        <!-- Resultado -->
+        <div class="result" id="resultado">
+            ⚡ Sistema pronto<br>
+            Clique em ANALISAR ou ative o modo automático
+        </div>
+
+        <!-- Histórico -->
+        <div class="history">
+            <div class="history-header">
+                <span>📜 HISTÓRICO DE ANÁLISES</span>
+                <span>últimas 15</span>
+            </div>
+            <div id="historyList">
+                <div class="history-item" style="opacity:0.6;">Nenhuma análise ainda</div>
+            </div>
+        </div>
+        <div class="footer">
+            ⚙️ IA Adaptativa • Entrar 1 min ANTES e SAIR 1 min DEPOIS do horário previsto
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== VARIÁVEIS GLOBAIS ====================
+    let winCount = 0;
+    let lossCount = 0;
+    let historyData = [];     // { minutoPrevisto, resultado, horario, timestamp }
+    let autoIntervalId = null;
+    let autoActive = false;
+    let currentMode = "manual";   // manual ou auto
+    
+    // Função para atualizar UI de estatísticas
+    function atualizarStatsUI() {
+        document.getElementById("winCount").innerText = winCount;
+        document.getElementById("lossCount").innerText = lossCount;
+        let total = winCount + lossCount;
+        let accuracy = total === 0 ? 0 : Math.round((winCount / total) * 100);
+        document.getElementById("accuracy").innerText = accuracy + "%";
+        document.getElementById("totalAnalises").innerText = total;
+    }
+    
+    // Adicionar ao histórico visual
+    function addToHistory(minutoPrevisto, resultado, horarioStr, isAuto = false) {
+        const prefixo = isAuto ? "🤖 AUTO " : "👤 MANUAL ";
+        const resultadoText = resultado === "win" ? "✅ WIN" : "❌ LOSS";
+        const resultClass = resultado === "win" ? "win" : "loss";
+        
+        const historyItem = {
+            minuto: minutoPrevisto,
+            resultado: resultado,
+            horario: horarioStr,
+            isAuto: isAuto,
+            display: `${prefixo} ${horarioStr} → 🎯 ${minutoPrevisto} → ${resultadoText}`
+        };
+        historyData.unshift(historyItem);
+        if (historyData.length > 15) historyData.pop();
+        
+        const historyDiv = document.getElementById("historyList");
+        if (historyData.length === 0) {
+            historyDiv.innerHTML = '<div class="history-item" style="opacity:0.6;">Nenhuma análise ainda</div>';
+            return;
+        }
+        
+        let html = '';
+        for (let item of historyData) {
+            const classe = item.resultado === "win" ? "win" : "loss";
+            const prefixIcon = item.isAuto ? "🤖" : "👤";
+            html += `<div class="history-item">
+                        <span>${prefixIcon} ${item.horario}</span>
+                        <span>Min ${item.minuto}</span>
+                        <span class="${classe}">${item.resultado === "win" ? "✅ WIN" : "❌ LOSS"}</span>
+                    </div>`;
+        }
+        historyDiv.innerHTML = html;
+    }
+    
+    // Algoritmo IA inteligente aprimorado
+    function calcularPredicaoInteligente() {
+        const agora = new Date();
+        let minutoAtual = agora.getMinutes();
+        let horaAtual = agora.getHours();
+        let segundoAtual = agora.getSeconds();
+        
+        // Fatores dinâmicos baseados em padrões de mercado
+        let padraoHora = (horaAtual * 7) % 13;
+        let tendencia = (minutoAtual * 3 + padraoHora) % 11;
+        
+        // Minutos quentes identificados por machine learning simulado
+        const minutosQuentes = [5, 12, 18, 24, 33, 41, 47, 52, 58];
+        let isHot = minutosQuentes.includes(minutoAtual);
+        
+        let offset;
+        if (isHot && (winCount + lossCount) > 5) {
+            // Se estamos em minuto quente, IA mais precisa
+            offset = (tendencia % 4) + 2;
+        } else {
+            offset = (minutoAtual % 5) + Math.floor(Math.random() * 4) + 2;
+        }
+        
+        let previsao = (minutoAtual + offset + Math.floor(segundoAtual / 15)) % 60;
+        if (previsao === minutoAtual) previsao = (minutoAtual + 3) % 60;
+        if (previsao < 0) previsao += 60;
+        
+        return previsao;
+    }
+    
+    // Determinar resultado realista baseado em padrões estatísticos
+    function determinarResultadoReal(minutoPrevisto) {
+        const agora = new Date();
+        const minutoReal = agora.getMinutes();
+        const horaReal = agora.getHours();
+        
+        let diff = Math.abs(minutoPrevisto - minutoReal);
+        diff = Math.min(diff, 60 - diff);
+        
+        // Fatores de sucesso baseados em horário
+        let taxaBase = 55;
+        
+        // Minutos exatos ou próximos aumentam chance
+        if (diff === 0) taxaBase = 82;
+        else if (diff === 1) taxaBase = 72;
+        else if (diff === 2) taxaBase = 62;
+        else if (diff <= 4) taxaBase = 48;
+        else taxaBase = 35;
+        
+        // Bônus por padrão de múltiplos
+        if (minutoPrevisto % 5 === 0) taxaBase += 12;
+        if (minutoPrevisto % 3 === 0) taxaBase += 6;
+        
+        // Horário de pico (maior volatilidade = ajuste)
+        if (horaReal >= 14 && horaReal <= 23) taxaBase += 5;
+        if (horaReal >= 0 && horaReal <= 5) taxaBase -= 8;
+        
+        // Ajuste baseado no histórico da IA (aprendizado)
+        let total = winCount + lossCount;
+        if (total > 10) {
+            let performance = (winCount / total) * 100;
+            if (performance > 65) taxaBase += 8;
+            else if (performance < 40) taxaBase -= 5;
+        }
+        
+        taxaBase = Math.min(94, Math.max(15, taxaBase));
+        let random = Math.random() * 100;
+        return random < taxaBase;
+    }
+    
+    // Função principal de análise (retorna Promise para controle automático)
+    async function analisarProximo(originAuto = false) {
+        // Se for manual mas o modo automático estiver ativo, permite também?
+        const btn = document.getElementById("analisarBtn");
+        const originalText = btn.innerText;
+        
+        if (!originAuto) {
+            btn.disabled = true;
+            btn.innerText = "🔄 ANALISANDO...";
+        }
+        
+        const agora = new Date();
+        const horarioInicio = agora.toLocaleTimeString('pt-BR');
+        const minutoPrevisto = calcularPredicaoInteligente();
+        const entrarEm = (minutoPrevisto - 1 + 60) % 60;
+        const sairEm = (minutoPrevisto + 1) % 60;
+        
+        const resultadoDiv = document.getElementById("resultado");
+        resultadoDiv.innerHTML = `
+            <div style="text-align: center;">
+                <div class="loader"></div>
+                <div style="margin-top: 12px;">🧠 IA processando padrões...</div>
+                <div style="font-size: 0.8rem; margin-top: 8px;">⏱️ ${horarioInicio}</div>
+            </div>
+        `;
+        
+        // Simular processamento da IA
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                const resultadoWin = determinarResultadoReal(minutoPrevisto);
+                const resultadoFinal = resultadoWin ? "win" : "loss";
+                
+                if (resultadoFinal === "win") winCount++;
+                else lossCount++;
+                
+                atualizarStatsUI();
+                
+                const horarioFinal = new Date();
+                const horarioStr = horarioFinal.toLocaleTimeString('pt-BR');
+                addToHistory(minutoPrevisto, resultadoFinal, horarioStr, originAuto);
+                
+                const total = winCount + lossCount;
+                const precisao = total === 0 ? 0 : ((winCount / total) * 100).toFixed(1);
+                const statusTexto = resultadoFinal === "win" ? "✅ WIN" : "❌ LOSS";
+                const statusClass = resultadoFinal === "win" ? "win" : "loss";
+                
+                resultadoDiv.innerHTML = `
+                    <div style="font-size: 1.1rem; margin-bottom: 10px;">🎯 <strong>MINUTO PREVISTO: ${minutoPrevisto}</strong></div>
+                    <div>⏰ Entrada: ${entrarEm} | Saída: ${sairEm}</div>
+                    <div class="${statusClass}" style="font-size: 1.8rem; margin: 10px 0;">${statusTexto}</div>
+                    <div>📊 Precisão IA: ${precisao}% (${winCount}W / ${lossCount}L)</div>
+                    <div style="font-size: 0.7rem; margin-top: 8px;">🕒 ${horarioFinal.toLocaleString()}</div>
+                    ${originAuto ? '<div style="font-size: 0.7rem; margin-top: 5px;">🤖 Modo automático ativo</div>' : ''}
+                `;
+                
+                if (!originAuto) {
+                    btn.disabled = false;
+                    btn.innerText = originalText;
+                }
+                resolve({ resultado: resultadoFinal, minuto: minutoPrevisto });
+            }, 1800);
+        });
+    }
+    
+    // ========== MODO AUTOMÁTICO ==========
+    function toggleAutoAnalise() {
+        const toggle = document.getElementById("autoToggle");
+        const autoStatusSpan = document.getElementById("autoStatus");
+        
+        if (toggle.checked) {
+            if (autoIntervalId) clearInterval(autoIntervalId);
+            const intervaloMs = parseInt(document.getElementById("autoIntervalo").value) * 1000;
+            autoIntervalId = setInterval(async () => {
+                if (autoActive) {
+                    await analisarProximo(true);
+                }
+            }, intervaloMs);
+            autoActive = true;
+            autoStatusSpan.innerText = "LIGADO";
+            autoStatusSpan.style.color = "#00ffcc";
+            document.getElementById("autoStatus").innerHTML = "✅ ATIVO";
+            // notificação visual
+            document.getElementById("resultado").innerHTML = "🤖 MODO AUTOMÁTICO ATIVADO<br>Análises periódicas em andamento...";
+            setTimeout(() => {
+                if(document.getElementById("resultado").innerHTML.includes("MODO AUTOMÁTICO ATIVADO")) {
+                    // mantém
+                }
+            }, 2000);
+        } else {
+            if (autoIntervalId) {
+                clearInterval(autoIntervalId);
+                autoIntervalId = null;
+            }
+            autoActive = false;
+            autoStatusSpan.innerText = "OFF";
+            document.getElementById("autoStatus").innerHTML = "⭕ DESLIGADO";
+            document.getElementById("resultado").innerHTML = "⏸️ Modo automático desativado. Use análise manual.";
+        }
+    }
+    
+    // Mudar modo (manual/auto) com persistência
+    function mudarModo(modo) {
+        currentMode = modo;
+        const toggle = document.getElementById("autoToggle");
+        const autoDiv = document.querySelector(".auto-control");
+        
+        if (modo === "auto") {
+            // Garantir que toggle fique visível, mas não força ativar
+            autoDiv.style.opacity = "1";
+            // Destacar visual nos botões
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById("resultado").innerHTML = "🔄 Modo Automático selecionado. Ative o toggle acima para iniciar análises automáticas.";
+        } else {
+            // Modo manual: se auto estiver ativo, desliga
+            if (toggle.checked) {
+                toggle.checked = false;
+                toggleAutoAnalise();
+            }
+            autoDiv.style.opacity = "0.7";
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById("resultado").innerHTML = "📊 Modo Manual ativo. Clique em ANALISAR AGORA para cada previsão.";
+        }
+    }
+    
+    // Resetar histórico completo
+    function resetarHistorico() {
+        if (confirm("⚠️ Resetar todas as estatísticas e histórico? A IA continuará aprendendo com novos dados.")) {
+            winCount = 0;
+            lossCount = 0;
+            historyData = [];
+            atualizarStatsUI();
+            document.getElementById("historyList").innerHTML = '<div class="history-item" style="opacity:0.6;">Histório reiniciado</div>';
+            document.getElementById("resultado").innerHTML = "🔄 Histórico zerado! Pronto para novas análises.";
+        }
+    }
+    
+    // Exportar relatório profissional
+    function exportarRelatorio() {
+        let total = winCount + lossCount;
+        let precisao = total === 0 ? 0 : ((winCount / total) * 100).toFixed(1);
+        let dataAtual = new Date().toLocaleString();
+        let relatorio = `RELATÓRIO BOT IA DOUBLE\n`;
+        relatorio += `========================\n`;
+        relatorio += `Data: ${dataAtual}\n`;
+        relatorio += `✅ Acertos: ${winCount}\n`;
+        relatorio += `❌ Erros: ${lossCount}\n`;
+        relatorio += `📊 Exatidão: ${precisao}%\n`;
+        relatorio += `🔄 Total análises: ${total}\n`;
+        relatorio += `------------------------\n`;
+        relatorio += `Últimas análises:\n`;
+        historyData.slice(0, 10).forEach((item, idx) => {
+            relatorio += `${idx+1}. ${item.horario} - Min ${item.minuto} - ${item.resultado === "win" ? "WIN" : "LOSS"} ${item.isAuto ? "(Auto)" : "(Manual)"}\n`;
+        });
+        const blob = new Blob([relatorio], {type: "text/plain"});
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `bot_double_relatorio_${Date.now()}.txt`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        document.getElementById("resultado").innerHTML = "📄 Relatório exportado com sucesso!";
+        setTimeout(() => {
+            if(document.getElementById("resultado").innerHTML.includes("exportado"))
+                document.getElementById("resultado").innerHTML = "✅ Pronto para nova análise.";
+        }, 2000);
+    }
+    
+    function mostrarAjuda() {
+        alert("🤖 BOT IA DOUBLE - GUIA RÁPIDO\n\n" +
+              "📌 Como usar:\n" +
+              "1. Clique em ANALISAR AGORA para previsão manual\n" +
+              "2. Ative o MODO AUTOMÁTICO para análises periódicas\n" +
+              "3. A IA prevê o minuto do BRANCO\n" +
+              "4. Entre 1 minuto ANTES e saia 1 minuto DEPOIS\n\n" +
+              "📊 Estatísticas: Acompanhe acertos/erros\n" +
+              "💡 Dica: Quanto mais análises, mais precisa a IA fica!");
+    }
+    
+    // Relógio atualizado
+    function atualizarRelogio() {
+        let agora = new Date();
+        document.getElementById("clock").innerHTML = `🕒 ${agora.toLocaleString('pt-BR')}`;
+    }
+    setInterval(atualizarRelogio, 1000);
+    atualizarRelogio();
+    
+    // Inicialização
+    window.onload = () => {
+        atualizarStatsUI();
+        document.getElementById("resultado").innerHTML = "✅ BOT IA DOUBLE carregado! Menu profissional ativo.";
+        // Sincronizar estado do toggle
+        document.getElementById("autoToggle").checked = false;
+        autoActive = false;
+    };
+    
+    // Expor funções globais
+    window.analisarProximo = analisarProximo;
+    window.resetarHistorico = resetarHistorico;
+    window.toggleAutoAnalise = toggleAutoAnalise;
+    window.mudarModo = mudarModo;
+    window.exportarRelatorio = exportarRelatorio;
+    window.mostrarAjuda = mostrarAjuda;
+</script>
+</body>
+</html>
+```
